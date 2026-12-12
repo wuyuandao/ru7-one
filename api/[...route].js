@@ -105,7 +105,7 @@ function segmentsFromUrl(req) {
     .split('/')
     .filter((s) => s !== '')
     .map((s) => {
-      try { return decodeURIComponent(s); } catch { return s; }
+      try { return decodeURIComponent(s).trim(); } catch { return s.trim(); }
     });
 }
 
@@ -124,7 +124,7 @@ export default async function handler(req, res) {
   if (typeof req.query.__p === 'string' && req.query.__p !== '') {
     segments = req.query.__p.split('/').filter((s) => s !== '')
       .map((s) => {
-        try { return decodeURIComponent(s); } catch { return s; }
+        try { return decodeURIComponent(s).trim(); } catch { return s.trim(); }
       });
   }
   delete req.query.__p;
