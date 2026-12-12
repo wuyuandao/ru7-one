@@ -10,7 +10,7 @@
   "crons": [
     {
       "path": "/api/cron/refresh-rh",
-      "schedule": "*/30 * * * *"
+      "schedule": "0 0 * * *"
     }
   ],
   "functions": {
@@ -57,7 +57,7 @@
       "maxDuration": 30
     },
     "api/cron/refresh-rh.js": {
-      "maxDuration": 120
+      "maxDuration": 60
     },
     "api/defi/lp-leaders.js": {
       "maxDuration": 60
@@ -66,7 +66,7 @@
       "maxDuration": 30
     },
     "api/hot-digest.js": {
-      "maxDuration": 120
+      "maxDuration": 60
     },
     "api/aster.js": {
       "maxDuration": 30
