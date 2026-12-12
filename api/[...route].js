@@ -111,10 +111,24 @@ function segmentsFromUrl(req) {
 
 export default async function handler(req, res) {
   req.query = req.query || {};
-  // Vercel's plain Node runtime does not populate req.query.route for a
-  // catch-all file (that is a Next.js convention), so the path segments
-  // come from req.url; req.query.route is only a fallback.
-  let segments = segmentsFromUrl(req);
+  // Path segments, in order of preference:
+  // 1. __p query param: vercel.json rewrites multi-segment /api/* paths
+  //    here with the original path in __p, because a plain-function
+  //    catch-all file only matches a single segment on Vercel.
+  // 2. req.url pathname: single-segment paths reach this function
+  //    directly. (Vercel's plain Node runtime does not populate
+  //    req.query.route for a catch-all file; that is a Next.js
+  //    convention, and relying on it 404'd every endpoint.)
+  // 3. req.query.route, as a last-resort fallback.
+  let segments = null;
+  if (typeof req.query.__p === 'string' && req.query.__p !== '') {
+    segments = req.query.__p.split('/').filter((s) => s !== '')
+      .map((s) => {
+        try { return decodeURIComponent(s); } catch { return s; }
+      });
+  }
+  delete req.query.__p;
+  if (!segments || !segments.length) segments = segmentsFromUrl(req);
   if (!segments || !segments.length) {
     const raw = req.query.route;
     segments = (Array.isArray(raw) ? raw : [raw])
@@ -146,7 +160,15 @@ export default async function handler(req, res) {
       return res.status(404).json({ error: 'not_found', path: '/api/' + segments.join('/') });
     }
     const mod = await load();
-    return await mod.default(req, res);
+    // Bundled by @vercel/node, a handler's ESM default export can arrive
+    // wrapped as mod.default.default (CJS interop); locally it is
+    // mod.default. Accept both shapes.
+    const fn = typeof mod.default === 'function' ? mod.default
+      : typeof (mod.default && mod.default.default) === 'function' ? mod.default.default
+      : typeof mod === 'function' ? mod
+      : null;
+    if (!fn) throw new Error('handler module has no callable default export');
+    return await fn(req, res);
   } catch (e) {
     if (!res.headersSent) {
       return res.status(500).json({ error: 'handler_failed', message: e && e.message });

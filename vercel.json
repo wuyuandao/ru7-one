@@ -210,6 +210,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/:path+",
+      "destination": "/api/__dispatch?__p=:path+"
+    },
+    {
       "source": "/stocks/:route",
       "destination": "/stocks"
     },
