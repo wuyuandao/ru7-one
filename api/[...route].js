@@ -97,12 +97,30 @@ async function dexProxy(req, res, segments) {
   return res.status(r.status).send(body);
 }
 
+function segmentsFromUrl(req) {
+  const pathname = String(req.url || '').split('?')[0];
+  if (pathname !== '/api' && !pathname.startsWith('/api/')) return null;
+  return pathname
+    .slice('/api'.length)
+    .split('/')
+    .filter((s) => s !== '')
+    .map((s) => {
+      try { return decodeURIComponent(s); } catch { return s; }
+    });
+}
+
 export default async function handler(req, res) {
   req.query = req.query || {};
-  const raw = req.query.route;
-  const segments = (Array.isArray(raw) ? raw : [raw])
-    .filter((s) => s !== undefined && s !== null && s !== '')
-    .map(String);
+  // Vercel's plain Node runtime does not populate req.query.route for a
+  // catch-all file (that is a Next.js convention), so the path segments
+  // come from req.url; req.query.route is only a fallback.
+  let segments = segmentsFromUrl(req);
+  if (!segments || !segments.length) {
+    const raw = req.query.route;
+    segments = (Array.isArray(raw) ? raw : [raw])
+      .filter((s) => s !== undefined && s !== null && s !== '')
+      .map(String);
+  }
   // The catch-all param is dispatcher plumbing; handlers must not see it
   // (sig/[type] forwards the rest of req.query upstream, tool/[name]
   // treats it as tool arguments).
