@@ -25,7 +25,7 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=60');
 
-  const { HANDLERS } = await import('../../mcp/tools.js');
+  const { HANDLERS } = await import('../../../mcp/tools.js');
   const name = req.query?.name;
   const fn = HANDLERS[name];
   if (!fn) {

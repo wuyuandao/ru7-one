@@ -14,80 +14,14 @@
     }
   ],
   "functions": {
-    "api/whale.js": {
+    "api/[...route].js": {
       "maxDuration": 60
-    },
-    "api/oi.js": {
-      "maxDuration": 25
-    },
-    "api/coinank.js": {
-      "maxDuration": 20
-    },
-    "api/coinglass.js": {
-      "maxDuration": 60
-    },
-    "api/netflow.js": {
-      "maxDuration": 20
-    },
-    "api/volflat.js": {
-      "maxDuration": 30
-    },
-    "api/bybit-closed-pnl.js": {
-      "maxDuration": 25
     },
     "api/us-fundamentals.js": {
       "maxDuration": 45,
       "regions": [
         "iad1"
       ]
-    },
-    "api/us-market-news.js": {
-      "maxDuration": 20
-    },
-    "api/polygon-gex.js": {
-      "maxDuration": 25
-    },
-    "api/finnhub.js": {
-      "maxDuration": 20
-    },
-    "api/rhchain.js": {
-      "maxDuration": 45
-    },
-    "api/ladder.js": {
-      "maxDuration": 30
-    },
-    "api/cron/refresh-rh.js": {
-      "maxDuration": 60
-    },
-    "api/defi/lp-leaders.js": {
-      "maxDuration": 60
-    },
-    "api/defi/lp-wallet.js": {
-      "maxDuration": 30
-    },
-    "api/hot-digest.js": {
-      "maxDuration": 60
-    },
-    "api/aster.js": {
-      "maxDuration": 30
-    },
-    "api/square-sentiment.js": {
-      "maxDuration": 45
-    },
-    "api/rh-ct.js": {
-      "maxDuration": 60
-    },
-    "api/lsratio.js": {
-      "maxDuration": 25
-    },
-    "api/liqmap.js": {
-      "maxDuration": 25
-    },
-    "api/futhist.js": {
-      "maxDuration": 20
-    },
-    "api/perplist.js": {
-      "maxDuration": 20
     }
   },
   "headers": [
@@ -314,14 +248,6 @@
     {
       "source": "/zh/:path*",
       "destination": "/:path*"
-    },
-    {
-      "source": "/api/dex/token-pairs/:chain/:addr",
-      "destination": "https://api.dexscreener.com/token-pairs/v1/:chain/:addr"
-    },
-    {
-      "source": "/api/dex/search",
-      "destination": "https://api.dexscreener.com/latest/dex/search"
     }
   ],
   "trailingSlash": false

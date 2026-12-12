@@ -7,10 +7,10 @@
 //   FINRA         — equity short interest
 //   Finnhub       — analyst consensus + metric fallback (FINNHUB_API_KEY)
 
-import { fetchForm4Insider, fetch13FMentions, fetch13FHoldings } from './_sec-edgar.js';
-import { fetchShortInterest } from './_finra-short.js';
-import { fetchYahooShortStats } from './_yahoo-short.js';
-import { fetchEarnings, fetchOverview } from './_alphavantage.js';
+import { fetchForm4Insider, fetch13FMentions, fetch13FHoldings } from './_handlers/_sec-edgar.js';
+import { fetchShortInterest } from './_handlers/_finra-short.js';
+import { fetchYahooShortStats } from './_handlers/_yahoo-short.js';
+import { fetchEarnings, fetchOverview } from './_handlers/_alphavantage.js';
 
 const FH_BASE = 'https://finnhub.io/api/v1';
 
